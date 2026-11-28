@@ -1,0 +1,14 @@
+[package]
+name = "houseplant_weather"
+version = "0.1.0"
+edition = "2021"
+description = "Playful mood forecasts for houseplants"
+license = "MIT"
+authors = ["Erik Eicke"]
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+wasm-bindgen = "=0.2.100"

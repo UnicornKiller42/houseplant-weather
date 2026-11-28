@@ -1,0 +1,387 @@
+:root {
+  color-scheme: light;
+  --ink: #1c2918;
+  --paper: #f6f1e6;
+  --line: #d9d0c0;
+  --green: #1f4d32;
+  --green-dark: #163826;
+  --placeholder: #3f5346;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+  line-height: 1.45;
+}
+
+main {
+  width: min(48rem, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 2.5rem 0 3rem;
+}
+
+h1 {
+  margin: 0;
+  font-size: 2.15rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+h1::after {
+  content: "";
+  display: block;
+  height: 6px;
+  margin-top: 0.55rem;
+  border-top: 3px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+}
+
+.lead {
+  margin: 1rem 0 1.2rem;
+  font-size: 1.12rem;
+}
+
+form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+input,
+button {
+  font: inherit;
+  font-size: 1.05rem;
+}
+
+input {
+  flex: 1 1 16rem;
+  min-width: 0;
+  padding: 0.7rem 0.8rem;
+  color: var(--ink);
+  background: #fff;
+  border: 2px solid var(--green);
+  border-radius: 4px;
+}
+
+input::placeholder {
+  color: var(--placeholder);
+  opacity: 1;
+}
+
+button {
+  padding: 0.7rem 1rem;
+  color: #f7f3ea;
+  background: var(--green);
+  border: 2px solid var(--green);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--green-dark);
+  border-color: var(--green-dark);
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #c47b2b;
+  outline-offset: 2px;
+}
+
+.face {
+  width: min(100%, 280px);
+  margin: 1.35rem auto 0;
+}
+
+.face svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.sky {
+  fill: #f7e7b5;
+}
+
+.face[data-mood="cloudy"] .sky {
+  fill: #d5e0ea;
+}
+
+.face[data-mood="drizzly"] .sky {
+  fill: #c5d5e4;
+}
+
+.face[data-mood="stormy"] .sky {
+  fill: #8ea0b5;
+}
+
+.sun,
+.clouds,
+.storm-cloud,
+.bolt,
+.rain,
+.eyes,
+.mouth {
+  display: none;
+}
+
+.face[data-mood="sunny"] .sun,
+.face[data-mood="sunny"] .mouth-sunny,
+.face[data-mood="sunny"] .eyes-open,
+.face[data-mood="cloudy"] .clouds,
+.face[data-mood="cloudy"] .mouth-cloudy,
+.face[data-mood="cloudy"] .eyes-open,
+.face[data-mood="drizzly"] .clouds,
+.face[data-mood="drizzly"] .rain,
+.face[data-mood="drizzly"] .mouth-drizzly,
+.face[data-mood="drizzly"] .eyes-open,
+.face[data-mood="stormy"] .storm-cloud,
+.face[data-mood="stormy"] .bolt,
+.face[data-mood="stormy"] .mouth-stormy,
+.face[data-mood="stormy"] .eyes-storm {
+  display: inline;
+}
+
+.rays path {
+  fill: none;
+  stroke: #e3a31a;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.sun circle {
+  fill: #f2c14b;
+}
+
+.clouds ellipse {
+  fill: #f7f9fb;
+  stroke: #c5d0dc;
+}
+
+.storm-cloud ellipse {
+  fill: #5c6d84;
+}
+
+.bolt {
+  fill: #f6d56a;
+}
+
+.drop {
+  stroke: #3f7ea0;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.leaf-left {
+  fill: #2f7a40;
+}
+
+.leaf-right {
+  fill: #256536;
+}
+
+.leaf-mid {
+  fill: #3f9450;
+}
+
+.pot {
+  fill: #d36b45;
+}
+
+.rim {
+  fill: #c45a38;
+}
+
+.soil {
+  fill: #4e3424;
+}
+
+.eyes-open circle {
+  fill: #1c2918;
+}
+
+.eyes-storm path,
+.mouth {
+  fill: none;
+  stroke: #1c2918;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.rays {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spin 14s linear infinite;
+}
+
+.clouds {
+  animation: drift 3.6s ease-in-out infinite alternate;
+}
+
+.drop {
+  animation: drip 1.15s linear infinite;
+}
+
+.drop:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.drop:nth-child(3) {
+  animation-delay: 0.45s;
+}
+
+.drop:nth-child(4) {
+  animation-delay: 0.7s;
+}
+
+.bolt {
+  animation: flash 1.3s steps(2, end) infinite;
+}
+
+.face[data-mood="stormy"] .plant {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: wobble 0.45s ease-in-out infinite;
+}
+
+.eyes-open {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: blink 4.8s infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translateX(-6px);
+  }
+  to {
+    transform: translateX(8px);
+  }
+}
+
+@keyframes drip {
+  0% {
+    transform: translateY(-6px);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(18px);
+    opacity: 0;
+  }
+}
+
+@keyframes flash {
+  0%,
+  45%,
+  100% {
+    opacity: 1;
+  }
+  50%,
+  80% {
+    opacity: 0.15;
+  }
+}
+
+@keyframes wobble {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  30% {
+    transform: rotate(-3.5deg);
+  }
+  70% {
+    transform: rotate(3.5deg);
+  }
+}
+
+@keyframes blink {
+  0%,
+  42%,
+  48%,
+  100% {
+    transform: scaleY(1);
+  }
+  45% {
+    transform: scaleY(0.12);
+  }
+}
+
+.plant-name {
+  margin: 0.15rem 0 0;
+  font-size: 1.85rem;
+  line-height: 1.15;
+}
+
+.today-mood {
+  margin: 0.25rem 0 0;
+  font-size: 1.15rem;
+}
+
+.today-line {
+  margin: 0.35rem 0 0;
+  font-size: 1.22rem;
+}
+
+h2 {
+  margin: 1.35rem 0 0.15rem;
+  font-size: 1.15rem;
+}
+
+.days {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.days li {
+  padding: 0.7rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.when,
+.line,
+.message {
+  display: block;
+}
+
+.when {
+  font-weight: 700;
+}
+
+.message {
+  margin: 1rem 0 0;
+  font-size: 1.15rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rays,
+  .clouds,
+  .drop,
+  .bolt,
+  .plant,
+  .eyes-open {
+    animation: none;
+  }
+}

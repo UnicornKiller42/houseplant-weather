@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Houseplant weather</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <main>
+      <h1>Houseplant weather</h1>
+      <p class="lead">Type a plant name for a playful mood forecast. Same name, same weather. This is a joke, not care advice.</p>
+      <form id="ask">
+        <input id="plant" name="plant" type="text" autocomplete="off" spellcheck="false" placeholder="Try fern or cactus" aria-label="Plant name" required>
+        <button type="submit">Show the forecast</button>
+      </form>
+      <div id="face" class="face" hidden>
+        <svg viewBox="0 0 280 250" aria-hidden="true">
+          <circle class="sky" cx="140" cy="118" r="108"></circle>
+          <g class="sun" transform="translate(206 50)">
+            <g class="rays">
+              <path d="M0 -30 V-18 M0 18 V30 M-30 0 H-18 M18 0 H30 M-21 -21 L-13 -13 M13 13 L21 21 M-21 21 L-13 13 M13 -13 L21 -21"></path>
+            </g>
+            <circle r="16"></circle>
+          </g>
+          <g class="clouds">
+            <ellipse cx="74" cy="58" rx="28" ry="16"></ellipse>
+            <ellipse cx="100" cy="48" rx="24" ry="18"></ellipse>
+            <ellipse cx="126" cy="60" rx="22" ry="14"></ellipse>
+          </g>
+          <g class="storm-cloud">
+            <ellipse cx="78" cy="58" rx="32" ry="18"></ellipse>
+            <ellipse cx="110" cy="46" rx="26" ry="18"></ellipse>
+            <ellipse cx="140" cy="60" rx="24" ry="14"></ellipse>
+          </g>
+          <polygon class="bolt" points="128,72 114,100 126,100 114,128 146,92 130,92 144,72"></polygon>
+          <g class="rain">
+            <line class="drop" x1="64" y1="80" x2="58" y2="94"></line>
+            <line class="drop" x1="88" y1="86" x2="82" y2="100"></line>
+            <line class="drop" x1="112" y1="80" x2="106" y2="94"></line>
+            <line class="drop" x1="136" y1="88" x2="130" y2="102"></line>
+          </g>
+          <g class="plant">
+            <ellipse class="leaf leaf-left" cx="104" cy="122" rx="26" ry="50" transform="rotate(-22 104 122)"></ellipse>
+            <ellipse class="leaf leaf-right" cx="176" cy="122" rx="26" ry="50" transform="rotate(22 176 122)"></ellipse>
+            <ellipse class="leaf leaf-mid" cx="140" cy="104" rx="22" ry="54"></ellipse>
+            <path class="pot" d="M92 158 h96 l-14 62 h-68 z"></path>
+            <rect class="rim" x="86" y="148" width="108" height="18" rx="6"></rect>
+            <ellipse class="soil" cx="140" cy="158" rx="42" ry="8"></ellipse>
+            <g class="eyes eyes-open">
+              <circle cx="122" cy="180" r="4.5"></circle>
+              <circle cx="158" cy="180" r="4.5"></circle>
+            </g>
+            <g class="eyes eyes-storm">
+              <path d="M114 176 l14 8 M114 184 l14 -8 M150 176 l14 8 M150 184 l14 -8"></path>
+            </g>
+            <path class="mouth mouth-sunny" d="M122 196 q18 16 36 0"></path>
+            <path class="mouth mouth-cloudy" d="M126 200 h28"></path>
+            <path class="mouth mouth-drizzly" d="M122 206 q18 -14 36 0"></path>
+            <path class="mouth mouth-stormy" d="M118 206 q12 -12 20 0 q10 12 24 0"></path>
+          </g>
+        </svg>
+      </div>
+      <section id="report" hidden aria-live="polite"></section>
+    </main>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
