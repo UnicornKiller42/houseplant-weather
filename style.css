@@ -132,6 +132,7 @@ input:focus-visible {
 .storm-cloud,
 .bolt,
 .rain,
+.splash,
 .eyes,
 .mouth {
   display: none;
@@ -150,8 +151,36 @@ input:focus-visible {
 .face[data-mood="stormy"] .storm-cloud,
 .face[data-mood="stormy"] .bolt,
 .face[data-mood="stormy"] .mouth-stormy,
-.face[data-mood="stormy"] .eyes-storm {
+.face[data-mood="stormy"] .eyes-storm,
+.face[data-mood="splash"] .sun,
+.face[data-mood="splash"] .splash,
+.face[data-mood="splash"] .mouth-sunny,
+.face[data-mood="splash"] .eyes-open {
   display: inline;
+}
+
+.face[data-mood="splash"] .sky {
+  fill: #f7e7b5;
+}
+
+.splash .drop {
+  stroke: #2b7fbe;
+  stroke-width: 4;
+  animation: splash-drop 0.85s linear infinite;
+}
+
+@keyframes splash-drop {
+  0% {
+    transform: translateY(-6px);
+    opacity: 1;
+  }
+  75% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(36px);
+    opacity: 0;
+  }
 }
 
 .rays path {
@@ -375,13 +404,23 @@ h2 {
   font-size: 1.15rem;
 }
 
+.water {
+  margin-top: 1.15rem;
+}
+
+.water-note {
+  margin: 0.7rem 0 0;
+  font-size: 1.15rem;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .rays,
   .clouds,
   .drop,
   .bolt,
   .plant,
-  .eyes-open {
+  .eyes-open,
+  .splash .drop {
     animation: none;
   }
 }

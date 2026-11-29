@@ -4,12 +4,17 @@
  * Forecast for the page, as JSON. Same days as `outlook`.
  */
 export function forecast(name: string): string;
+/**
+ * One drink, as JSON for the page. Same mood and line as `brighten`.
+ */
+export function water(mood: string): string;
 
 export type InitInput = RequestInfo | URL | Response | BufferSource | WebAssembly.Module;
 
 export interface InitOutput {
   readonly memory: WebAssembly.Memory;
   readonly forecast: (a: number, b: number) => [number, number];
+  readonly water: (a: number, b: number) => [number, number];
   readonly __wbindgen_export_0: WebAssembly.Table;
   readonly __wbindgen_malloc: (a: number, b: number) => number;
   readonly __wbindgen_realloc: (a: number, b: number, c: number, d: number) => number;

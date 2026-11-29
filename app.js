@@ -1,4 +1,4 @@
-import init, { forecast } from "./pkg/houseplant_weather.js";
+import init, { forecast, water } from "./pkg/houseplant_weather.js";
 
 const form = document.querySelector("#ask");
 const input = document.querySelector("#plant");
@@ -6,6 +6,7 @@ const face = document.querySelector("#face");
 const report = document.querySelector("#report");
 
 const ready = init();
+let splashToken = 0;
 
 form.addEventListener("submit", (event) => {
   event.preventDefault();
@@ -27,6 +28,7 @@ async function showForecast(name) {
     return;
   }
 
+  splashToken += 1;
   const today = result.days[0];
   face.dataset.mood = today.mood;
   face.hidden = false;
@@ -60,11 +62,48 @@ async function showForecast(name) {
     list.append(item);
   }
 
+  const waterButton = document.createElement("button");
+  waterButton.type = "button";
+  waterButton.className = "water";
+  waterButton.textContent = "Water it";
+  let mood = today.mood;
+  waterButton.addEventListener("click", () => {
+    const poured = JSON.parse(water(mood));
+    mood = poured.mood;
+    todayMood.textContent = `Today, ${poured.mood}`;
+
+    let note = report.querySelector(".water-note");
+    if (!note) {
+      note = document.createElement("p");
+      note.className = "water-note";
+      todayLine.insertAdjacentElement("afterend", note);
+    }
+    note.textContent = poured.line;
+    playSplash(poured.mood);
+  });
+
   report.hidden = false;
-  report.replaceChildren(nameLine, todayMood, todayLine, heading, list);
+  report.replaceChildren(nameLine, todayMood, todayLine, heading, list, waterButton);
+}
+
+function playSplash(mood) {
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduceMotion) {
+    face.dataset.mood = mood;
+    return;
+  }
+
+  const token = ++splashToken;
+  face.dataset.mood = "splash";
+  window.setTimeout(() => {
+    if (token === splashToken) {
+      face.dataset.mood = mood;
+    }
+  }, 1000);
 }
 
 function showMessage(message) {
+  splashToken += 1;
   face.hidden = true;
   const paragraph = document.createElement("p");
   paragraph.className = "message";

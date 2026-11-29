@@ -130,6 +130,52 @@ fn fnv1a(bytes: &[u8]) -> u64 {
     hash
 }
 
+/// Today's mood after one drink.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Brightened {
+    pub mood: &'static str,
+    pub line: &'static str,
+}
+
+const BRIGHTER_LINE: &str = "Thanks for the water. Feeling a bit brighter.";
+const FULL_LINE: &str = "I'm full, thanks.";
+
+/// Move today's mood one step brighter. Sunny stays sunny.
+pub fn brighten(mood: &str) -> Brightened {
+    match mood {
+        "stormy" => brighter("drizzly"),
+        "drizzly" => brighter("cloudy"),
+        "cloudy" => brighter("sunny"),
+        "sunny" => full(),
+        _ => full(),
+    }
+}
+
+fn brighter(mood: &'static str) -> Brightened {
+    Brightened {
+        mood,
+        line: BRIGHTER_LINE,
+    }
+}
+
+fn full() -> Brightened {
+    Brightened {
+        mood: "sunny",
+        line: FULL_LINE,
+    }
+}
+
+/// One drink, as JSON for the page. Same mood and line as `brighten`.
+#[wasm_bindgen]
+pub fn water(mood: &str) -> String {
+    let brighter = brighten(mood);
+    format!(
+        "{{\"mood\":\"{}\",\"line\":\"{}\"}}",
+        escape_json(brighter.mood),
+        escape_json(brighter.line)
+    )
+}
+
 fn escape_json(text: &str) -> String {
     let mut escaped = String::new();
     for character in text.chars() {
@@ -232,5 +278,63 @@ mod tests {
     fn plant_names_are_escaped_in_json() {
         let json = forecast(r#"a "b" \ c"#);
         assert!(json.starts_with(r#"{"ok":true,"plant":"a \"b\" \\ c","#));
+    }
+
+    #[test]
+    fn watering_turns_stormy_into_drizzly() {
+        assert_eq!(
+            brighten("stormy"),
+            Brightened {
+                mood: "drizzly",
+                line: "Thanks for the water. Feeling a bit brighter.",
+            }
+        );
+    }
+
+    #[test]
+    fn watering_turns_drizzly_into_cloudy() {
+        assert_eq!(
+            brighten("drizzly"),
+            Brightened {
+                mood: "cloudy",
+                line: "Thanks for the water. Feeling a bit brighter.",
+            }
+        );
+    }
+
+    #[test]
+    fn watering_turns_cloudy_into_sunny() {
+        assert_eq!(
+            brighten("cloudy"),
+            Brightened {
+                mood: "sunny",
+                line: "Thanks for the water. Feeling a bit brighter.",
+            }
+        );
+    }
+
+    #[test]
+    fn watering_a_sunny_plant_leaves_it_sunny() {
+        assert_eq!(
+            brighten("sunny"),
+            Brightened {
+                mood: "sunny",
+                line: "I'm full, thanks.",
+            }
+        );
+    }
+
+    #[test]
+    fn water_json_matches_the_brighter_mood() {
+        for mood in ["stormy", "drizzly", "cloudy", "sunny"] {
+            let brighter = brighten(mood);
+            assert_eq!(
+                water(mood),
+                format!(
+                    "{{\"mood\":\"{}\",\"line\":\"{}\"}}",
+                    brighter.mood, brighter.line
+                )
+            );
+        }
     }
 }
