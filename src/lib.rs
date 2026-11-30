@@ -176,6 +176,59 @@ pub fn water(mood: &str) -> String {
     )
 }
 
+const STORAGE_KEY: &str = "houseplant-weather-plant";
+
+/// Remember a successful plant name. A blank name leaves `saved` unchanged.
+fn stored_forecast(saved: &mut Option<String>, name: &str) -> String {
+    if let Outlook::Ready { plant, .. } = outlook(name) {
+        *saved = Some(plant);
+    }
+    forecast(name)
+}
+
+/// Forecast JSON for a remembered name. Blank or missing names restore nothing.
+fn restored_forecast(saved: Option<&str>) -> String {
+    match saved {
+        Some(name) if matches!(outlook(name), Outlook::Ready { .. }) => forecast(name),
+        _ => String::new(),
+    }
+}
+
+#[wasm_bindgen]
+extern "C" {
+    #[wasm_bindgen(js_namespace = localStorage, catch, js_name = getItem)]
+    fn local_storage_get_item(key: &str) -> Result<Option<String>, JsValue>;
+
+    #[wasm_bindgen(js_namespace = localStorage, catch, js_name = setItem)]
+    fn local_storage_set_item(key: &str, value: &str) -> Result<(), JsValue>;
+}
+
+fn read_saved_name() -> Option<String> {
+    local_storage_get_item(STORAGE_KEY).ok().flatten()
+}
+
+fn write_saved_name(name: &str) {
+    let _ = local_storage_set_item(STORAGE_KEY, name);
+}
+
+/// Save a successful plant name in this browser and return the same JSON as `forecast`.
+/// A blank name is not saved.
+#[wasm_bindgen]
+pub fn remember(name: &str) -> String {
+    let mut saved = None;
+    let json = stored_forecast(&mut saved, name);
+    if let Some(plant) = saved {
+        write_saved_name(&plant);
+    }
+    json
+}
+
+/// Forecast JSON for the plant name saved in this browser, or an empty string.
+#[wasm_bindgen]
+pub fn recall() -> String {
+    restored_forecast(read_saved_name().as_deref())
+}
+
 fn escape_json(text: &str) -> String {
     let mut escaped = String::new();
     for character in text.chars() {
@@ -336,5 +389,57 @@ mod tests {
                 )
             );
         }
+    }
+
+    #[test]
+    fn nothing_is_remembered_until_a_plant_is_named() {
+        assert_eq!(restored_forecast(None), "");
+    }
+
+    #[test]
+    fn a_named_plant_is_remembered_with_its_forecast() {
+        let mut saved = None;
+        assert_eq!(stored_forecast(&mut saved, "fern"), forecast("fern"));
+        assert_eq!(saved.as_deref(), Some("fern"));
+        assert_eq!(restored_forecast(saved.as_deref()), forecast("fern"));
+    }
+
+    #[test]
+    fn a_later_plant_replaces_the_remembered_one() {
+        let mut saved = Some("fern".to_string());
+        stored_forecast(&mut saved, "cactus");
+        assert_eq!(saved.as_deref(), Some("cactus"));
+        assert_eq!(restored_forecast(saved.as_deref()), forecast("cactus"));
+    }
+
+    #[test]
+    fn a_blank_name_leaves_the_remembered_plant_alone() {
+        let mut saved = Some("fern".to_string());
+        assert_eq!(
+            stored_forecast(&mut saved, " \n\t "),
+            r#"{"ok":false,"message":"Type a plant name first."}"#
+        );
+        assert_eq!(saved.as_deref(), Some("fern"));
+        assert_eq!(restored_forecast(saved.as_deref()), forecast("fern"));
+    }
+
+    #[test]
+    fn the_remembered_name_matches_the_forecasted_plant() {
+        let mut saved = None;
+        stored_forecast(&mut saved, "  Fern   ");
+        assert_eq!(saved.as_deref(), Some("Fern"));
+        assert_eq!(restored_forecast(saved.as_deref()), forecast("Fern"));
+        let (_, fern_days) = ready("fern");
+        let (_, restored_days) = ready("Fern");
+        assert_eq!(restored_days, fern_days);
+
+        stored_forecast(&mut saved, r#"a "b" \ c"#);
+        assert_eq!(saved.as_deref(), Some(r#"a "b" \ c"#));
+        assert_eq!(restored_forecast(saved.as_deref()), forecast(r#"a "b" \ c"#));
+    }
+
+    #[test]
+    fn a_blank_saved_name_restores_nothing() {
+        assert_eq!(restored_forecast(Some("   ")), "");
     }
 }

@@ -1,4 +1,4 @@
-import init, { forecast, water } from "./pkg/houseplant_weather.js";
+import init, { recall, remember, water } from "./pkg/houseplant_weather.js";
 
 const form = document.querySelector("#ask");
 const input = document.querySelector("#plant");
@@ -13,11 +13,34 @@ form.addEventListener("submit", (event) => {
   showForecast(input.value);
 });
 
+restoreLastPlant();
+
+async function restoreLastPlant() {
+  let result;
+  try {
+    await ready;
+    const saved = recall();
+    if (!saved) {
+      return;
+    }
+    result = JSON.parse(saved);
+  } catch {
+    return;
+  }
+
+  if (!result.ok) {
+    return;
+  }
+
+  input.value = result.plant;
+  showReady(result);
+}
+
 async function showForecast(name) {
   let result;
   try {
     await ready;
-    result = JSON.parse(forecast(name));
+    result = JSON.parse(remember(name));
   } catch {
     showMessage("The forecast could not be loaded.");
     return;
@@ -28,6 +51,10 @@ async function showForecast(name) {
     return;
   }
 
+  showReady(result);
+}
+
+function showReady(result) {
   splashToken += 1;
   const today = result.days[0];
   face.dataset.mood = today.mood;
