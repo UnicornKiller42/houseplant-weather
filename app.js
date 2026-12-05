@@ -13,6 +13,13 @@ form.addEventListener("submit", (event) => {
   showForecast(input.value);
 });
 
+for (const button of document.querySelectorAll(".example")) {
+  button.addEventListener("click", () => {
+    input.value = button.dataset.plant;
+    showForecast(button.dataset.plant);
+  });
+}
+
 restoreLastPlant();
 
 async function restoreLastPlant() {

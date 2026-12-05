@@ -100,6 +100,32 @@ input:focus-visible {
   outline-offset: 2px;
 }
 
+.examples {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.85rem 0 0;
+}
+
+.examples-label {
+  flex: 1 0 100%;
+  font-size: 1.05rem;
+}
+
+button.example {
+  padding: 0.45rem 0.8rem;
+  color: var(--green);
+  background: #fff;
+  border: 2px solid var(--green);
+}
+
+button.example:hover {
+  color: var(--green-dark);
+  background: #eef4ef;
+  border-color: var(--green-dark);
+}
+
 .face {
   width: min(100%, 280px);
   margin: 1.35rem auto 0;
